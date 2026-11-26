@@ -47,6 +47,10 @@ def validated_entry() -> str:
     # prompt (the vacuum, the sock) and the punch must land at the end.
     assert "sock" in text, "must answer the prompt: the eaten sock"
     assert text.endswith("never had this conversation."), "punch at the end"
+    # The excuse turns on one word used twice: the order said "trace",
+    # and the sock is convicted by the same word. If either use is
+    # edited out, the logic of the joke collapses, so both are gated.
+    assert text.count("trace") == 2, "the wordplay needs both traces"
     text.encode("utf-8")  # raises if the entry is not encodable as UTF-8
     return text
 
